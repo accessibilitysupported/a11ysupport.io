@@ -7,6 +7,7 @@ import { checkForOnlyNegativeSupport } from '../../src/build/negative-support';
 import type { ATBrowsers } from '../../src/types/at-browsers';
 
 const atBrowsers = {
+  core_at: ['jaws'],
   at: {
     jaws: { core_browsers: ['chrome'] },
   },
@@ -52,5 +53,21 @@ describe('checkForOnlyNegativeSupport', () => {
     ]);
     checkForOnlyNegativeSupport(atBrowsers, feature);
     expect(feature.core_support_by_at_browser.jaws.chrome.onlyNegativeSupport).toBe(false);
+  });
+
+  it('skips extended ATs, which have no core support data', () => {
+    const withExtended = {
+      core_at: ['jaws'],
+      extended_at: ['extended_sr'],
+      at: {
+        jaws: { core_browsers: ['chrome'] },
+        extended_sr: { core_browsers: ['chrome'] },
+      },
+    } as unknown as ATBrowsers;
+    const feature = featureWith([
+      { same_as_no_support: true, core_support_by_at_browser: { jaws: { chrome: { values: ['y'] } } } },
+    ]);
+    expect(() => checkForOnlyNegativeSupport(withExtended, feature)).not.toThrow();
+    expect(feature.core_support_by_at_browser.jaws.chrome.onlyNegativeSupport).toBe(true);
   });
 });
