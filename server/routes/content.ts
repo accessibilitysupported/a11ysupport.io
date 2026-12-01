@@ -25,6 +25,7 @@ const AT_LEARN_ALLOW_LIST = [
   'jaws',
   'narrator',
   'nvda',
+  'pc_talker',
   'talkback',
   'vo_ios',
   'vo_macos',

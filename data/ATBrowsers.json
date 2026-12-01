@@ -1,7 +1,7 @@
 {
   "types": ["sr", "vc", "kb"],
   "core_at": ["dragon_win", "jaws", "narrator", "nvda", "orca", "talkback", "va_and", "vc_ios", "vc_macos", "vo_ios", "vo_macos", "wsr", "va_windows", "win_kb", "mac_kb", "ios_kb", "and_kb"],
-  "extended_at": ["dragon_mac"],
+  "extended_at": ["dragon_mac", "pc_talker"],
   "at": {
     "dragon_win": {
       "id": "dragon_win",
@@ -1458,6 +1458,484 @@
           "tags": [
             "sr/reading",
             "sr/interaction"
+          ]
+        }
+      }
+    },
+    "pc_talker": {
+      "id": "pc_talker",
+      "type": "sr",
+      "title": "PC-Talker Neo",
+      "short_title": "PC-Talker",
+      "os": "Windows",
+      "core_browsers": ["chrome", "edge"],
+      "extended_browsers": ["firefox"],
+      "url": "https://www.aok-net.com/screenreader/",
+      "description": "",
+      "bugs": "https://www.aok-net.com/service/contact.php",
+      "modifier_key": {
+        "name": "PC-Talker",
+        "key": "Control + Alt"
+      },
+      "commands": {
+        "next_item": {
+          "command": "Control + Down arrow",
+          "name": "Read next item",
+          "tags": [
+            "common",
+            "reading",
+            "sr/reading"
+          ],
+          "note": "Moves the virtual cursor. If the \"Use direct operation keys\" setting is on, use the arrow key without Control."
+        },
+        "previous_item": {
+          "command": "Control + Up arrow",
+          "name": "Read previous item",
+          "tags": [
+            "common",
+            "reading",
+            "sr/reading"
+          ],
+          "note": "Moves the virtual cursor. If the \"Use direct operation keys\" setting is on, use the arrow key without Control."
+        },
+        "next_focusable_item": {
+          "command": "Tab",
+          "name": "Read next focusable item",
+          "tags": [
+            "common",
+            "forms",
+            "reading",
+            "sr/reading",
+            "sr/interaction"
+          ]
+        },
+        "previous_focusable_item": {
+          "command": "Shift + Tab",
+          "name": "Read previous focusable item",
+          "tags": [
+            "common",
+            "forms",
+            "reading",
+            "sr/reading",
+            "sr/interaction"
+          ]
+        },
+        "next_link": {
+          "command": "Tab",
+          "name": "Next link",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "There is no link-only key. Tab also stops on other focusable elements."
+        },
+        "previous_link": {
+          "command": "Shift + Tab",
+          "name": "Previous link",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "There is no link-only key. Tab also stops on other focusable elements."
+        },
+        "activate_link": {
+          "command": "Enter",
+          "name": "Activate Link",
+          "tags": [
+            "general",
+            "sr/reading",
+            "sr/interaction"
+          ]
+        },
+        "activate_button": {
+          "command": "Enter or Space",
+          "name": "Activate Button",
+          "tags": [
+            "forms",
+            "general",
+            "sr/reading",
+            "sr/interaction"
+          ]
+        },
+        "activate_form_control": {
+          "command": "Space",
+          "name": "Activate Form Control",
+          "tags": [
+            "forms",
+            "sr/reading",
+            "sr/interaction"
+          ]
+        },
+        "select_option": {
+          "command": "Enter",
+          "name": "select an option",
+          "tags": [
+            "forms",
+            "sr/interaction"
+          ]
+        },
+        "next_option": {
+          "command": "Down arrow",
+          "name": "select next option",
+          "tags": [
+            "forms",
+            "sr/interaction"
+          ],
+          "note": "If the \"Use direct operation keys\" setting is on, use Shift + Down arrow."
+        },
+        "previous_option": {
+          "command": "Up arrow",
+          "name": "select previous option",
+          "tags": [
+            "forms",
+            "sr/interaction"
+          ],
+          "note": "If the \"Use direct operation keys\" setting is on, use Shift + Up arrow."
+        },
+        "enter_text": {
+          "command": "<enter text>",
+          "name": "enter text",
+          "note": "must be in a form or application context, and this is native browser behavior. In Chrome and Edge, if the \"Protect edit boxes\" setting is on, press Enter or F2 first to open a separate edit window.",
+          "tags": [
+            "forms",
+            "sr/interaction"
+          ]
+        },
+        "forms_mode_keyboard_command": {
+          "command": "<keyboard command>",
+          "name": "Keyboard command while in forms or application mode",
+          "tags": [
+            "general",
+            "forms",
+            "sr/interaction"
+          ]
+        },
+        "multiple_commands": {
+          "command": "(multiple commands)",
+          "name": "Multiple commands were used",
+          "notes": "Used when testing a composite widget provided by a browser or OS such as a color picker. Do not use if a more specific command fits better.",
+          "tags": [
+            "sr/reading",
+            "sr/interaction"
+          ]
+        },
+        "next_form_field": {
+          "command": "f",
+          "name": "Next form field",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_form_field": {
+          "command": "Shift + f",
+          "name": "previous form field",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_edit_field": {
+          "command": "e",
+          "name": "Next edit field",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_edit_field": {
+          "command": "Shift + e",
+          "name": "Previous edit field",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_checkbox": {
+          "command": "x",
+          "name": "Next checkbox",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_checkbox": {
+          "command": "Shift + x",
+          "name": "Previous checkbox",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_combo_box": {
+          "command": "c",
+          "name": "Next combo box (select)",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_combo_box": {
+          "command": "Shift + c",
+          "name": "Previous combo box (select)",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_radio_button": {
+          "command": "r",
+          "name": "Next radio button",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space). Shift + r moves to the previous radio button."
+        },
+        "next_button": {
+          "command": "b",
+          "name": "Next button",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_button": {
+          "command": "Shift + b",
+          "name": "Previous button",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_heading": {
+          "command": "h",
+          "name": "Next heading",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_heading": {
+          "command": "Shift + h",
+          "name": "Previous heading",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_heading_of_level": {
+          "command": "1-6",
+          "name": "Next heading of level",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space). Shift + 1-6 moves to the previous heading of that level."
+        },
+        "next_landmark": {
+          "command": "d",
+          "name": "Next landmark",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_landmark": {
+          "command": "Shift + d",
+          "name": "Previous landmark",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_list": {
+          "command": "l",
+          "name": "Next list",
+          "tags": [
+            "elements",
+            "lists",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space). The manual describes the target as a \"bulleted item\", so it may stop on list items rather than lists."
+        },
+        "previous_list": {
+          "command": "Shift + l",
+          "name": "Previous list",
+          "tags": [
+            "elements",
+            "lists",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space). The manual describes the target as a \"bulleted item\", so it may stop on list items rather than lists."
+        },
+        "next_table": {
+          "command": "t",
+          "name": "Next table",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_table": {
+          "command": "Shift + t",
+          "name": "Previous table",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_unvisited_link": {
+          "command": "u",
+          "name": "Next unvisited link",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "previous_unvisited_link": {
+          "command": "Shift + u",
+          "name": "Previous unvisited link",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space)."
+        },
+        "next_visited_link": {
+          "command": "v",
+          "name": "Next visited link",
+          "tags": [
+            "elements",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space). Shift + v moves to the previous visited link."
+        },
+        "follow_flowto": {
+          "command": "-",
+          "name": "Follow the element referenced by aria-flowto",
+          "tags": [
+            "reading",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space). Moves to the next item with a specified reading order (aria-flowto)."
+        },
+        "follow_flowfrom": {
+          "command": "Shift + -",
+          "name": "Go to the the first element that references this element via aria-flowto",
+          "tags": [
+            "reading",
+            "sr/reading"
+          ],
+          "note": "Navigation key: Navigation Key Mode must be on (toggle it with Control + Space). Assumed to move in the reverse direction of \"-\"."
+        },
+        "read_item": {
+          "command": "Control + Alt + R",
+          "name": "Read current item",
+          "tags": [
+            "general",
+            "sr/reading",
+            "sr/interaction"
+          ],
+          "note": "Control + Alt + G reads more detailed information about the item."
+        },
+        "start_reading": {
+          "command": "Shift",
+          "name": "Start reading from current position",
+          "tags": [
+            "reading",
+            "sr/reading"
+          ],
+          "note": "Press Shift alone. Control + Alt + A reads the whole page from the top."
+        },
+        "start_reading_from_current_position": {
+          "command": "Shift",
+          "name": "Start reading from current position",
+          "tags": [
+            "reading",
+            "sr/reading"
+          ],
+          "note": "Press Shift alone. Control + Alt + A reads the whole page from the top."
+        },
+        "stop_speech": {
+          "command": "Control",
+          "name": "Stop speech",
+          "tags": [
+            "reading",
+            "sr/reading"
+          ]
+        },
+        "stop_reading": {
+          "command": "Control",
+          "name": "Stop reading",
+          "tags": [
+            "reading",
+            "sr/reading"
+          ],
+          "note": "Escape also stops reading, but moves the virtual cursor back to where reading started."
+        },
+        "report_title": {
+          "command": "Control + Alt + 1",
+          "name": "Report Title",
+          "tags": [
+            "general",
+            "sr/reading"
+          ],
+          "note": "Reads the window title."
+        },
+        "report_active_window": {
+          "command": "Control + Alt + 1",
+          "name": "Read active window",
+          "tags": [
+            "general"
+          ],
+          "note": "Reads the window title."
+        },
+        "turn_on": {
+          "command": "Control + Shift + F3",
+          "name": "Turn On",
+          "tags": [
+            "general"
+          ],
+          "note": "PC-Talker starts automatically with Windows. This shortcut starts or restarts it manually."
+        },
+        "turn_off": {
+          "command": "Control + Alt + F3",
+          "name": "Turn Off",
+          "tags": [
+            "general"
+          ]
+        },
+        "toggle_speech": {
+          "command": "Control + Alt + F2 or Control + Alt + N",
+          "name": "Toggle speech on and off",
+          "tags": [
+            "general",
+            "sr/reading"
+          ]
+        },
+        "open_settings": {
+          "command": "Control + Alt + F12",
+          "name": "Open PC-Talker settings",
+          "tags": [
+            "general"
           ]
         }
       }

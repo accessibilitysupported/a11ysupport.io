@@ -15,6 +15,7 @@ Screen readers announce the content of the screen either by audio or by a braill
 * [JAWS](/learn/at/jaws)
 * [Narrator](/learn/at/narrator)
 * [NVDA](/learn/at/nvda)
+* [PC-Talker](/learn/at/pc_talker)
 * [TalkBack](/learn/at/talkback)
 * [VoiceOver for iOS](/learn/at/vo_ios)
 * [VoiceOver for macOS](/learn/at/vo_macos)
