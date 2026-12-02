@@ -473,7 +473,51 @@
     },
     "vc_ios": {},
     "vc_macos": {},
-    "wsr": {}
+    "wsr": {},
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_focusable_item",
+          "css_target": "*[aria-describedby]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Example label の文字入力 error: {number}",
+          "results": [
+            {
+              "feature_id": "aria/aria-describedby_attribute",
+              "feature_assertion_id": "contribute_to_description",
+              "applied_to": "html/input(type-text)_element",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "enter_text",
+          "css_target": "*[aria-describedby]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "target",
+            "focus_location": "target"
+          },
+          "after": "target",
+          "output": "(only the character that was entered)",
+          "results": [
+            {
+              "feature_id": "aria/aria-describedby_attribute",
+              "feature_assertion_id": "convey_description_change",
+              "applied_to": "html/input(type-text)_element",
+              "result": "fail",
+              "notes": null
+            }
+          ]
+        }
+      ]
+    }
   },
   "history": [
     {
@@ -503,6 +547,10 @@
     {
       "date": "2021-10-19",
       "message": "Updated all results and added test case for change of description"
+    },
+    {
+      "date": "2026-12-02",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -597,6 +645,16 @@
           "browser_version": "94",
           "os_version": "7.0",
           "date": "2021-10-19"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-02"
         }
       }
     }

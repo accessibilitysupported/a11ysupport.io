@@ -628,6 +628,48 @@
           ]
         }
       ]
+    },
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_item",
+          "css_target": "label",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Your name の文字入力",
+          "results": [
+            {
+              "feature_id": "html/label_element",
+              "feature_assertion_id": "accessible_name",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_focusable_item",
+          "css_target": "label",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Your name の文字入力",
+          "results": [
+            {
+              "feature_id": "html/label_element",
+              "feature_assertion_id": "accessible_name",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        }
+      ]
     }
   },
   "history": [
@@ -678,6 +720,10 @@
     {
       "date": "2024-02-09",
       "message": "Updated voice access for android (was failing, now passes) and added voice access for windows."
+    },
+    {
+      "date": "2026-12-02",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -868,6 +914,16 @@
           "browser_version": "121",
           "os_version": "Windows 11 Version 22H2",
           "date": "2024-02-09"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-02"
         }
       }
     }

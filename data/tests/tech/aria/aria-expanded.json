@@ -1150,6 +1150,83 @@
           ]
         }
       ]
+    },
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_focusable_item",
+          "css_target": "button[aria-expanded=\"false\"]",
+          "before": {
+            "mode": "auto",
+            "focus_location": "before target",
+            "virtual_location": "before target"
+          },
+          "after": "target",
+          "output": "Show more の確認 折りたたみ",
+          "results": [
+            {
+              "feature_id": "html/button_element",
+              "feature_assertion_id": "convey_name",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "html/button_element",
+              "feature_assertion_id": "convey_role",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/aria-expanded_attribute",
+              "feature_assertion_id": "convey_value_false",
+              "applied_to": "html/button_element",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_focusable_item",
+          "css_target": "button[aria-expanded=\"true\"]",
+          "before": {
+            "mode": "auto",
+            "focus_location": "before target",
+            "virtual_location": "before target"
+          },
+          "after": "target",
+          "output": "Show more の確認 展開",
+          "results": [
+            {
+              "feature_id": "aria/aria-expanded_attribute",
+              "feature_assertion_id": "convey_value_true",
+              "applied_to": "html/button_element",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "activate_button",
+          "css_target": "button[aria-expanded]",
+          "before": {
+            "mode": "auto",
+            "focus_location": "target",
+            "virtual_location": "target"
+          },
+          "after": "target",
+          "output": "マイナス 展開",
+          "results": [
+            {
+              "feature_id": "aria/aria-expanded_attribute",
+              "feature_assertion_id": "convey_change_in_value",
+              "applied_to": "html/button_element",
+              "result": "pass",
+              "notes": null
+            }
+          ],
+          "notes": "\"マイナス\" (minus) is announced before the new state \"展開\" (expanded). When collapsing, \"プラス 折りたたみ\" (plus, collapsed) is announced."
+        }
+      ]
     }
   },
   "history": [
@@ -1160,6 +1237,10 @@
     {
       "date": "2021-07-23",
       "message": "Added Narrator results for NVDA and JAWS, updated NVDA+Chrome results."
+    },
+    {
+      "date": "2026-12-02",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -1310,6 +1391,16 @@
           "os_version": "Windows 10 version 1909",
           "browser_version": "80",
           "date": "2020-03-30"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-02"
         }
       }
     }
