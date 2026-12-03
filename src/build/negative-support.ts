@@ -17,7 +17,8 @@ export function checkForOnlyNegativeSupport(atBrowsers: ATBrowsers, featureObjec
     return; // nothing to see here, keep moving (fail early)
   }
 
-  for (const at in atBrowsers.at) {
+  // Only core ATs have core_support_by_at_browser entries; extended ATs are skipped.
+  for (const at of atBrowsers.core_at) {
     const validBrowsers = atBrowsers.at[at]!.core_browsers;
     validBrowsers.forEach(function (browser) {
       // for each AT/browser combo, detect if same_as_no_support is the only supported assertion
