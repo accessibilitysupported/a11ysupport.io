@@ -4,7 +4,7 @@ PC-Talker is a Japanese screen reader for Windows developed by Kochi System Deve
 
 ## Install
 
-1. [Get PC-Talker from the Kochi System Development website](https://www.aok-net.com/screenreader/). A 90-day trial version is available.
+1. [Get PC-Talker from the Kochi System Development website](https://aok-net.sakura.ne.jp/screenreader/). A 90-day trial version is available.
 2. PC-Talker runs on the Japanese edition of Windows.
 
 ## How to find your version
@@ -16,9 +16,9 @@ PC-Talker is a Japanese screen reader for Windows developed by Kochi System Deve
 
 ## Guides, Documentation, and resources
 
-* [PC-Talker Neo online manual (Japanese)](https://www.aok-net.com/manuals/xml2manual.php?url=https://aok-net.jp/pctalker/manual/manual-index.xml)
-* [PC-Talker product page (Japanese)](https://www.aok-net.com/screenreader/)
-* [Kochi System Development support contact (Japanese)](https://www.aok-net.com/service/contact.php)
+* [PC-Talker Neo online manual (Japanese)](https://aok-net.sakura.ne.jp/manuals/xml2manual.php?url=https://aok-net.jp/pctalker/manual/manual-index.xml)
+* [PC-Talker product page (Japanese)](https://aok-net.sakura.ne.jp/screenreader/)
+* [Kochi System Development support contact (Japanese)](https://aok-net.sakura.ne.jp/service/contact.php)
 
 ## Modes
 
