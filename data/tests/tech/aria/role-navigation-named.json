@@ -1538,12 +1538,175 @@
           ]
         }
       ]
+    },
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_landmark",
+          "css_target": "role=\"navigation\"",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "ナビゲーションランドマーク",
+          "results": [
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_role",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_name",
+              "result": "fail",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "provide_shortcuts",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_focusable_item",
+          "css_target": "role=\"navigation\" > button",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Nav button 1 の確認 ナビゲーションランドマーク",
+          "results": [
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_role",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_name",
+              "result": "fail",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_boundaries",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "previous_focusable_item",
+          "css_target": "role=\"navigation\" > button",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "after target",
+            "focus_location": "after target"
+          },
+          "after": "target",
+          "output": "Nav button 2 の確認 ナビゲーションランドマーク",
+          "results": [
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_role",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_name",
+              "result": "fail",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_boundaries",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_item",
+          "css_target": "role=\"navigation\"",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "start of target",
+          "output": "This is the start of a named navigation role container ナビゲーションランドマーク",
+          "results": [
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_role",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_name",
+              "result": "fail",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_boundaries",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "previous_item",
+          "css_target": "role=\"navigation\"",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "after target",
+            "focus_location": "after target"
+          },
+          "after": "end of target",
+          "output": "This is the end of a named navigation role container ナビゲーションランドマーク",
+          "results": [
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_role",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_name",
+              "result": "fail",
+              "notes": null
+            },
+            {
+              "feature_id": "aria/navigation_role",
+              "feature_assertion_id": "convey_boundaries",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        }
+      ]
     }
   },
   "history": [
     {
       "date": "2021-12-11",
       "message": "Test created"
+    },
+    {
+      "date": "2026-12-02",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -1628,6 +1791,16 @@
           "browser_version": "15.1",
           "os_version": "11.6.1",
           "date": "2021-12-12"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-02"
         }
       }
     }

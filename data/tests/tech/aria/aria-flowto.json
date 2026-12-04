@@ -851,7 +851,91 @@
     },
     "vc_ios": {},
     "vc_macos": {},
-    "wsr": {}
+    "wsr": {},
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_item",
+          "css_target": "*[aria-flowto]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "(does not convey presence of aria-flowto)",
+          "results": [
+            {
+              "feature_id": "aria/aria-flowto_attribute",
+              "feature_assertion_id": "convey_presence_to",
+              "applied_to": "html/div_element",
+              "result": "fail",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_item",
+          "css_target": "*",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "(does not convey presence of aria-flowto)",
+          "results": [
+            {
+              "feature_id": "aria/aria-flowto_attribute",
+              "feature_assertion_id": "convey_presence_from",
+              "applied_to": "html/div_element",
+              "result": "fail",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "follow_flowto",
+          "css_target": "*[aria-flowto]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "(nothing was conveyed)",
+          "results": [
+            {
+              "feature_id": "aria/aria-flowto_attribute",
+              "feature_assertion_id": "allow_navigation_to",
+              "applied_to": "html/div_element",
+              "result": "fail",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "follow_flowfrom",
+          "css_target": "*",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "(nothing was conveyed)",
+          "results": [
+            {
+              "feature_id": "aria/aria-flowto_attribute",
+              "feature_assertion_id": "allow_navigation_from",
+              "applied_to": "html/div_element",
+              "result": "fail",
+              "notes": null
+            }
+          ]
+        }
+      ]
+    }
   },
   "history": [
     {
@@ -873,6 +957,10 @@
     {
       "date": "2025-07-23",
       "message": "Updated VoiceOver for macOS results"
+    },
+    {
+      "date": "2026-12-02",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -973,6 +1061,16 @@
           "browser_version": "75",
           "os_version": "7.0",
           "date": "2019-07-27"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-02"
         }
       }
     }

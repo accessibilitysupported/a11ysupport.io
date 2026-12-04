@@ -1519,7 +1519,107 @@
     },
     "vc_ios": {},
     "vc_macos": {},
-    "wsr": {}
+    "wsr": {},
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_item",
+          "css_target": "h1, h2, h3, h4, h5, h6",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Lorem ipsum (h3) 見出しレベル3",
+          "results": [
+            {
+              "feature_id": "html/h1-6_elements",
+              "feature_assertion_id": "convey_role_and_name",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_heading",
+          "css_target": "h1, h2, h3, h4, h5, h6",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Lorem ipsum (h3) 見出しレベル3",
+          "results": [
+            {
+              "feature_id": "html/h1-6_elements",
+              "feature_assertion_id": "provide_shortcuts",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_item",
+          "css_target": "*[role=\"heading\"]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Lorem ipsum (h3 - aria) 見出しレベル3",
+          "results": [
+            {
+              "feature_id": "aria/heading_role",
+              "feature_assertion_id": "convey_role_and_name",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_heading",
+          "css_target": "*[role=\"heading\"]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Lorem ipsum (h3 - aria) 見出しレベル3",
+          "results": [
+            {
+              "feature_id": "aria/heading_role",
+              "feature_assertion_id": "provide_shortcuts",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_item",
+          "css_target": "*[aria-level]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "Lorem ipsum (h3 - aria) 見出しレベル3",
+          "results": [
+            {
+              "feature_id": "aria/aria-level_attribute",
+              "feature_assertion_id": "convey_presence_and_value",
+              "applied_to": "aria/heading_role",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        }
+      ]
+    }
   },
   "history": [
     {
@@ -1537,6 +1637,10 @@
     {
       "date": "2021-08-07",
       "message": "Added Narrator results for NVDA and JAWS, updated NVDA+Chrome results."
+    },
+    {
+      "date": "2026-12-01",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -1637,6 +1741,16 @@
           "browser_version": "12.1.1",
           "os_version": "10.14.5",
           "date": "2019-07-13"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-01"
         }
       }
     }

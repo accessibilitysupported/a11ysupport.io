@@ -608,6 +608,50 @@
           ]
         }
       ]
+    },
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_item",
+          "css_target": "*[aria-label]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "target 1 の確認",
+          "results": [
+            {
+              "feature_id": "aria/aria-label_attribute",
+              "feature_assertion_id": "contribute_to_accessible_name",
+              "applied_to": "html/button_element",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        },
+        {
+          "command": "next_focusable_item",
+          "css_target": "*[aria-label]",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "target 1 の確認",
+          "results": [
+            {
+              "feature_id": "aria/aria-label_attribute",
+              "feature_assertion_id": "contribute_to_accessible_name",
+              "applied_to": "html/button_element",
+              "result": "pass",
+              "notes": null
+            }
+          ]
+        }
+      ]
     }
   },
   "history": [
@@ -630,6 +674,10 @@
     {
       "date": "2021-07-28",
       "message": "Added Narrator results for NVDA and JAWS, updated NVDA+Chrome results."
+    },
+    {
+      "date": "2026-12-02",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -786,6 +834,16 @@
           "browser_version": "77",
           "os_version": "Windows 10 version 1903",
           "date": "2019-10-18"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-02"
         }
       }
     }

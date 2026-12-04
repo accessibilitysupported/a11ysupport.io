@@ -1127,7 +1127,109 @@
     },
     "vc_ios": {},
     "vc_macos": {},
-    "wsr": {}
+    "wsr": {},
+    "pc_talker": {
+      "chrome": [
+        {
+          "command": "next_item",
+          "css_target": "ol",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "・",
+          "results": [
+            {
+              "feature_id": "html/ul_element",
+              "feature_assertion_id": "convey_role",
+              "result": "fail",
+              "notes": null
+            },
+            {
+              "feature_id": "html/ul_element",
+              "feature_assertion_id": "convey_setsize",
+              "result": "fail",
+              "notes": null
+            },
+            {
+              "feature_id": "html/ul_element",
+              "feature_assertion_id": "convey_boundaries",
+              "result": "fail",
+              "notes": null
+            }
+          ],
+          "notes": "Only the bullet character \"・\" (announced as \"中点\", middle dot) is read. Neither the list role nor the number of items is announced."
+        },
+        {
+          "command": "next_item",
+          "css_target": "ol",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "within target",
+            "focus_location": "within target"
+          },
+          "after": "end of target",
+          "output": "end example",
+          "results": [
+            {
+              "feature_id": "html/ul_element",
+              "feature_assertion_id": "convey_boundaries",
+              "result": "fail",
+              "notes": null
+            }
+          ],
+          "notes": "Leaving the list is not announced; the next paragraph is read."
+        },
+        {
+          "command": "next_item",
+          "css_target": "ul ul",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "○",
+          "results": [
+            {
+              "feature_id": "html/ul_element",
+              "feature_assertion_id": "convey_nesting_level",
+              "result": "fail",
+              "notes": null
+            }
+          ],
+          "notes": "Only the bullet character \"○\" (announced as \"白ビュレット\", white bullet) is read. Neither entering a nested list nor the nesting level is announced."
+        },
+        {
+          "command": "next_item",
+          "css_target": "li",
+          "before": {
+            "mode": "auto",
+            "virtual_location": "before target",
+            "focus_location": "before target"
+          },
+          "after": "target",
+          "output": "・",
+          "results": [
+            {
+              "feature_id": "html/li_element",
+              "feature_assertion_id": "convey_role",
+              "result": "pass",
+              "notes": null
+            },
+            {
+              "feature_id": "html/li_element",
+              "feature_assertion_id": "not_convey_posinset_ul_context",
+              "result": "pass",
+              "notes": null
+            }
+          ],
+          "notes": "The bullet character \"・\" (announced as \"中点\", middle dot) is read as its own cursor stop."
+        }
+      ]
+    }
   },
   "history": [
     {
@@ -1141,6 +1243,10 @@
     {
       "date": "2022-07-15",
       "message": "Updated iOS/VO and Talkback results. Talkback no longer conveys list semantics."
+    },
+    {
+      "date": "2026-12-02",
+      "message": "Added PC-Talker results."
     }
   ],
   "versions": {
@@ -1251,6 +1357,16 @@
           "browser_version": "12.1.2",
           "os_version": "10.14.6",
           "date": "2019-09-15"
+        }
+      }
+    },
+    "pc_talker": {
+      "browsers": {
+        "chrome": {
+          "at_version": "2610 (build 77)",
+          "os_version": "Windows 11 version 25H2",
+          "browser_version": "158",
+          "date": "2026-12-02"
         }
       }
     }
